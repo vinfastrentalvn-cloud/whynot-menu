@@ -198,6 +198,11 @@ button.mbanner{width:calc(100% - 28px)}
 .banner .go{display:none}
 .banner .go span,.mbanner .go span{color:inherit;font:inherit;opacity:1}
 body[data-page="food"] .banner .go{display:none!important}
+/* язык закреплён при прокрутке */
+body.lfix .lwrap{position:fixed;top:9px;right:12px;z-index:45}
+body.lfix .lbtn{box-shadow:0 0 0 1.5px #FFD400 inset,0 4px 14px rgba(0,0,0,.35)}
+body.lfix .chipbar .ptabs{padding-right:112px}
+@media (min-width:1024px){body.lfix .lwrap{top:28px;left:36px;right:auto}body.lfix .ldd{left:0;right:auto}body.lfix .side{padding-top:66px}}
 .ptabs{display:flex;gap:6px;padding:0 12px 9px}
 .ptabs button{flex:1;min-height:42px;border-radius:12px;font-weight:900;font-size:16px;color:#FFD400;background:transparent;border:2px solid rgba(255,212,0,.4);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .ptabs button svg{width:22px;height:22px}
@@ -332,8 +337,9 @@ const T={
 };
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const q=new URLSearchParams(location.search);
-let lang=q.get("lang")||store.get("lang")||(navigator.language||"en").slice(0,2).toLowerCase();
-if(!LANGS.some(l=>l[0]==lang))lang="en";
+const okL=c=>c&&LANGS.some(l=>l[0]==c);
+function devLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);for(const x of ls){const c=String(x||"").slice(0,2).toLowerCase();if(okL(c))return c}return"en"}
+let lang=[q.get("lang"),store.get("lang")].find(okL)||devLang();
 let theme=q.get("theme")||store.get("theme")||"light";
 if(theme!="dark")theme="light";
 const t=k=>(T[k]&&(T[k][lang]||T[k].en))||"";
@@ -476,6 +482,8 @@ render();
 (function(){if(!window.fetch)return;const ctl=window.AbortController?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),10000);
  fetch(API,ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(r=>{clearTimeout(tm);if(!r||!r.ok||r.at===remoteAt)return;
   if(useRemote(r)){store.set("menu.remote",JSON.stringify(r));const y=scrollY;render();scrollTo(0,y)}}).catch(()=>{})})();
+(function(){const h=document.querySelector("header.top");if(!("IntersectionObserver" in window))return;
+ new IntersectionObserver(es=>{const off=!es[0].isIntersecting;if(off!=document.body.classList.contains("lfix")){document.body.classList.toggle("lfix",off)}},{threshold:0}).observe(h)})();
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>{el.scrollIntoView();setActive(el.id)},50)}
 </script>
 </body>
