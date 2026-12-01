@@ -134,6 +134,9 @@ footer small{display:block;font-weight:500;color:var(--mut);margin-top:6px}
 .sheet .in{padding:16px 20px 26px}
 .sheet h3{font:900 27px/1.1 Inter,sans-serif;letter-spacing:-.5px}
 .sheet .nm2{font-size:15px;opacity:.7;margin-top:3px}
+.cb .six,.sheet .six{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.2px;color:var(--cardname);margin-top:2px}
+.sheet .six{color:inherit;opacity:.8;font-size:13px;margin-top:6px}
+.sheet .story{margin-top:10px;font-size:14.5px;line-height:1.45;font-style:italic}
 .sheet .org{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:14px;opacity:.85}
 .sheet .ings{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .sheet .ings span{background:rgba(255,212,0,.35);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600}
@@ -306,6 +309,7 @@ const T={
  food:{en:"Food served all night",ru:"Еда всю ночь",vi:"Phục vụ đồ ăn suốt đêm",fr:"Cuisine toute la nuit",es:"Comida toda la noche",de:"Essen die ganze Nacht",ko:"밤새 음식 제공",zh:"整夜供应美食"},
  foodsub:{en:"Hungry at 3 AM? Why not. Ask for the food menu.",ru:"Проголодались в 3 часа ночи? Why not. Спросите меню еды.",vi:"Đói lúc 3 giờ sáng? Why not. Hãy hỏi thực đơn đồ ăn.",fr:"Une faim à 3 h du matin ? Why not. Demandez la carte.",es:"¿Hambre a las 3 de la mañana? Why not. Pide la carta de comida.",de:"Hunger um 3 Uhr nachts? Why not. Fragen Sie nach der Speisekarte.",ko:"새벽 3시에 배고프세요? Why not. 음식 메뉴를 요청하세요.",zh:"凌晨3点饿了？Why not。请索取食物菜单。"},
  bye:{en:"Enjoy your evening!",ru:"Хорошего вечера!",vi:"Chúc bạn một buổi tối vui vẻ!",fr:"Bonne soirée !",es:"¡Que disfrutes la noche!",de:"Einen schönen Abend!",ko:"즐거운 저녁 보내세요!",zh:"祝您今晚愉快！"},
+ set6:{en:"Set of 6 shots",ru:"Сет из 6 шотов",vi:"Set 6 shot",fr:"Set de 6 shots",es:"Set de 6 chupitos",de:"Set aus 6 Shots",ko:"6샷 세트",zh:"6 杯套装"},
  portion:{en:"1 shot",ru:"1 шот",vi:"1 shot",fr:"1 shot",es:"1 chupito",de:"1 Shot",ko:"1샷",zh:"1 小杯"},
  ask:{en:"ask the bartender",ru:"уточните у бармена",vi:"hỏi bartender",fr:"demandez au barman",es:"pregunte al barman",de:"bitte nachfragen",ko:"바텐더에게 문의",zh:"请咨询调酒师"},
  lang:{en:"Language",ru:"Язык",vi:"Ngôn ngữ",fr:"Langue",es:"Idioma",de:"Sprache",ko:"언어",zh:"语言"},
@@ -378,7 +382,7 @@ const secIcon=s=>icon(s.icon||s.id);
 const subOf=s=>(s.veg?t("vegsub"):"")||t("sub_"+s.id)||(s.portion?t("portion"):"");
 
 function card(it){const[a,b]=names(it.name);const p=price(it.price);
- return`<button class="card" data-id="${it.id}" aria-label="${esc(a)}">${it.photo?`<div class="ph"><img loading="lazy" src="${IMG}${it.photo}.jpg" alt="${esc(a)}"></div>`:`<div class="ph emo" aria-hidden="true">${it.emoji||"🍸"}</div>`}<div class="cb"><div class="nm">${esc(a)}</div>${b?`<div class="nm2">${esc(b)}</div>`:""}<div class="ing">${esc(ingTxt(it))}</div><span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div></button>`}
+ return`<button class="card" data-id="${it.id}" aria-label="${esc(a)}">${it.photo?`<div class="ph"><img loading="lazy" src="${IMG}${it.photo}.jpg" alt="${esc(a)}"></div>`:`<div class="ph emo" aria-hidden="true">${it.emoji||"🍸"}</div>`}<div class="cb"><div class="nm">${esc(a)}</div>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}<div class="ing">${esc(ingTxt(it))}</div><span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div></button>`}
 function thumb(it,sec){const[a]=names(it.name);
  if(it.img)return`<div class="th"><img loading="lazy" src="${IMG}bottles/${it.img}" alt="${esc(a)}"></div>`;
  if(it.bottle)return`<div class="th fb">${bottleSvg(it.bottle)}</div>`;
@@ -462,7 +466,7 @@ document.getElementById("menu").addEventListener("click",e=>{
   openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${it.img?`<img class="big" src="${IMG}food/${it.img}" alt="${esc(a)}">`:""}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b&&b!=a?`<div class="nm2">${esc(b)}</div>`:""}${it.note?`<div class="org">${esc(loc(it.note))}</div>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);return}
  const[a,b]=names(it.name);const p=price(it.price);const org=origin(it,false);
  const pic=it.photo?`<img class="big" src="${IMG}${it.photo}.jpg" alt="${esc(a)}">`:it.img?`<img class="big" src="${IMG}bottles/${it.img}" alt="${esc(a)}">`:`<div class="bigemo" aria-hidden="true">${it.emoji||"🍸"}</div>`;
- openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${pic}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b?`<div class="nm2">${esc(b)}</div>`:""}${org?`<div class="org">${org}</div>`:""}${it.ing?`<div class="ings">${it.ing.map(x=>`<span>${esc(loc(x))}</span>`).join("")}</div>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);
+ openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${pic}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}${org?`<div class="org">${org}</div>`:""}${it.story?`<p class="story">${esc(loc(it.story))}</p>`:""}${it.ing?`<div class="ings">${it.ing.map(x=>`<span>${esc(loc(x))}</span>`).join("")}</div>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);
 });
 // ---------- меню из приложения (Google Таблица) ----------
 // Суперадмин публикует меню в приложении; здесь берём его. Нет связи — показываем последнюю копию или встроенную.
