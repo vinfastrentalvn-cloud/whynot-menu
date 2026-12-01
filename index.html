@@ -93,6 +93,8 @@ section{scroll-margin-top:66px;border:2px solid var(--frame);border-radius:16px;
 .card{background:var(--card);color:var(--cardtx);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:none;text-align:center;padding:0}
 .card .ph{aspect-ratio:1/1;background:#f3d9c6;overflow:hidden;width:100%}
 .card .ph img{width:100%;height:100%;object-fit:cover}
+.ph.art svg,.big.art svg{width:100%;height:100%;display:block}
+.sheet .big.art{aspect-ratio:1/1;max-height:46vh}
 .card .emo{display:flex;align-items:center;justify-content:center;font-size:58px}
 .card .cb{padding:9px 8px 11px;display:flex;flex-direction:column;align-items:center;flex:1;width:100%}
 .card .nm{color:var(--cardname);font-weight:800;font-size:16px;line-height:1.15}
@@ -136,7 +138,7 @@ footer small{display:block;font-weight:500;color:var(--mut);margin-top:6px}
 .sheet .nm2{font-size:15px;opacity:.7;margin-top:3px}
 .cb .six,.sheet .six{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.2px;color:var(--cardname);margin-top:2px}
 .sheet .six{color:inherit;opacity:.8;font-size:13px;margin-top:6px}
-.sheet .story{margin-top:10px;font-size:14.5px;line-height:1.45;font-style:italic}
+.sheet .story{margin:12px 0 4px;font-size:14.5px;line-height:1.45;font-style:italic}
 .sheet .org{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:14px;opacity:.85}
 .sheet .ings{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .sheet .ings span{background:rgba(255,212,0,.35);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600}
@@ -381,8 +383,31 @@ const secName=s=>s.name?loc(s.name):t("sec_"+s.id);
 const secIcon=s=>icon(s.icon||s.id);
 const subOf=s=>(s.veg?t("vegsub"):"")||t("sub_"+s.id)||(s.portion?t("portion"):"");
 
+// иллюстрация сета: 6 шотов в ряд на доске + знак города
+const SETART={
+ set_hagiang:{l:[["#1f7fe0",1]],g:"lime",e:"💙"},
+ set_hoian:{l:[["#c8102e",.25],["#f5c542",.3],["#f3e6c4",.45]],g:"lantern",e:"🏮"},
+ set_nhatrang:{l:[["#ff5a7a",1]],g:"lime",e:"🌊"},
+ set_dalat:{l:[["#3b1d0f",.6],["#e9d9b8",.4]],g:"beans",e:"☕"},
+ set_saigon:{l:[["#ff7a3d",1]],g:"passion",e:"🛵"},
+ set_muine:{l:[["#f2a516",1]],g:"lime",e:"🏜️"}};
+function setArt(it){const a=SETART[it.id]||{l:[[`hsl(${it.hue||30} 75% 50%)`,1]],g:"lime",e:it.emoji||"🥃"};const u=it.id.replace(/\W/g,"");
+ const garn=(x,top,i)=>{if(i%2)return"";
+  if(a.g=="lime")return`<g transform="translate(${x+15} ${top+1}) rotate(25)"><path d="M-10 0 A10 10 0 0 1 10 0Z" fill="#7cc242"/><path d="M-7 -1 A7 7 0 0 1 7 -1Z" fill="#c9ef8a"/></g>`;
+  if(a.g=="passion")return`<g transform="translate(${x+14} ${top+1})"><path d="M-9 0 A9 9 0 0 1 9 0Z" fill="#6b2a5a"/><path d="M-6.5 -1 A6.5 6.5 0 0 1 6.5 -1Z" fill="#ffc21a"/><circle cx="-2.5" cy="-3" r="1.1" fill="#222"/><circle cx="2" cy="-3.5" r="1.1" fill="#222"/></g>`;
+  if(a.g=="beans")return`<g transform="translate(${x-4} ${top-4})"><ellipse rx="4.5" ry="3" fill="#4a2512" transform="rotate(-20)"/><ellipse cx="8" cy="1.5" rx="4.5" ry="3" fill="#5a2e16" transform="rotate(15)"/></g>`;
+  return`<g transform="translate(${x+12} ${top-6})"><line x1="0" y1="-7" x2="0" y2="-3" stroke="#7a4b12" stroke-width="1.4"/><ellipse rx="6" ry="7" cy="3" fill="#e23b2e"/><rect x="-3.5" y="-4" width="7" height="2.2" fill="#f5c542"/><rect x="-3.5" y="9" width="7" height="2.2" fill="#f5c542"/></g>`};
+ const glass=(x,y,i)=>{const w=40,h=58,top=y-h,lh=h*.76;let yy=y-4,fill="";
+  a.l.forEach(([c,f])=>{const hh=lh*f;fill+=`<path d="M${x-w/2+4} ${yy-hh} L${x+w/2-4} ${yy-hh} L${x+w/2-6} ${yy} L${x-w/2+6} ${yy}Z" fill="${c}"/>`;yy-=hh});
+  return`<g><ellipse cx="${x}" cy="${y+2}" rx="${w*.55}" ry="4" fill="#0004"/><path d="M${x-w/2} ${top} L${x+w/2} ${top} L${x+w/2-4} ${y} L${x-w/2+4} ${y}Z" fill="#ffffff55" stroke="#ffffffcc" stroke-width="1.6"/>${fill}<rect x="${x-w/2+4}" y="${y-5}" width="${w-8}" height="5" fill="#ffffff70"/><path d="M${x-w/2+6} ${top+6} L${x-w/2+9} ${y-9}" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round"/>${garn(x,top,i)}</g>`};
+ const xs=[35,85,135,185,235,285];
+ return`<svg viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><defs><radialGradient id="bg${u}" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#fbe5d4"/><stop offset="1" stop-color="#efc9ae"/></radialGradient><linearGradient id="wd${u}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset="1" stop-color="#5e3a1e"/></linearGradient></defs>
+<rect width="320" height="320" fill="url(#bg${u})"/><circle cx="160" cy="118" r="70" fill="#fff" fill-opacity=".45"/><text x="160" y="146" text-anchor="middle" font-size="76">${a.e}</text>
+<path d="M4 236 L316 236 L320 262 L0 262Z" fill="url(#wd${u})"/><path d="M0 262 L320 262 L320 270 L0 270Z" fill="#3e2613"/>${xs.map((x,i)=>glass(x,250,i)).join("")}
+<g transform="translate(34 34)"><circle r="20" fill="#202020"/><text y="6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="17" fill="#FFD400">×6</text></g></svg>`}
+
 function card(it){const[a,b]=names(it.name);const p=price(it.price);
- return`<button class="card" data-id="${it.id}" aria-label="${esc(a)}">${it.photo?`<div class="ph"><img loading="lazy" src="${IMG}${it.photo}.jpg" alt="${esc(a)}"></div>`:`<div class="ph emo" aria-hidden="true">${it.emoji||"🍸"}</div>`}<div class="cb"><div class="nm">${esc(a)}</div>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}<div class="ing">${esc(ingTxt(it))}</div><span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div></button>`}
+ return`<button class="card" data-id="${it.id}" aria-label="${esc(a)}">${it.photo?`<div class="ph"><img loading="lazy" src="${IMG}${it.photo}.jpg" alt="${esc(a)}"></div>`:it.set?`<div class="ph art">${setArt(it)}</div>`:`<div class="ph emo" aria-hidden="true">${it.emoji||"🍸"}</div>`}<div class="cb"><div class="nm">${esc(a)}</div>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}<div class="ing">${esc(ingTxt(it))}</div><span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div></button>`}
 function thumb(it,sec){const[a]=names(it.name);
  if(it.img)return`<div class="th"><img loading="lazy" src="${IMG}bottles/${it.img}" alt="${esc(a)}"></div>`;
  if(it.bottle)return`<div class="th fb">${bottleSvg(it.bottle)}</div>`;
@@ -465,8 +490,8 @@ document.getElementById("menu").addEventListener("click",e=>{
  if(it.food){const[a,b]=fNames(it);const p=price(it.price);
   openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${it.img?`<img class="big" src="${IMG}food/${it.img}" alt="${esc(a)}">`:""}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b&&b!=a?`<div class="nm2">${esc(b)}</div>`:""}${it.note?`<div class="org">${esc(loc(it.note))}</div>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);return}
  const[a,b]=names(it.name);const p=price(it.price);const org=origin(it,false);
- const pic=it.photo?`<img class="big" src="${IMG}${it.photo}.jpg" alt="${esc(a)}">`:it.img?`<img class="big" src="${IMG}bottles/${it.img}" alt="${esc(a)}">`:`<div class="bigemo" aria-hidden="true">${it.emoji||"🍸"}</div>`;
- openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${pic}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}${org?`<div class="org">${org}</div>`:""}${it.story?`<p class="story">${esc(loc(it.story))}</p>`:""}${it.ing?`<div class="ings">${it.ing.map(x=>`<span>${esc(loc(x))}</span>`).join("")}</div>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);
+ const pic=it.photo?`<img class="big" src="${IMG}${it.photo}.jpg" alt="${esc(a)}">`:it.set?`<div class="big art">${setArt(it)}</div>`:it.img?`<img class="big" src="${IMG}bottles/${it.img}" alt="${esc(a)}">`:`<div class="bigemo" aria-hidden="true">${it.emoji||"🍸"}</div>`;
+ openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${pic}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}${org?`<div class="org">${org}</div>`:""}${it.ing?`<div class="ings">${it.ing.map(x=>`<span>${esc(loc(x))}</span>`).join("")}</div>`:""}${it.story?`<p class="story">${esc(loc(it.story))}</p>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);
 });
 // ---------- меню из приложения (Google Таблица) ----------
 // Суперадмин публикует меню в приложении; здесь берём его. Нет связи — показываем последнюю копию или встроенную.
