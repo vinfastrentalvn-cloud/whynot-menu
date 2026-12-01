@@ -780,33 +780,39 @@ window.MENU = [
    {
     "id": "saigon_g",
     "name": "Saigon green",
-    "price": 20000
+    "price": 20000,
+    "img": "saigon_g.jpg"
    },
    {
     "id": "saigon_r",
     "name": "Saigon red",
-    "price": 25000
+    "price": 25000,
+    "img": "saigon_r.jpg"
    },
    {
     "id": "saigon_s",
     "name": "Saigon special",
-    "price": 30000
+    "price": 30000,
+    "img": "saigon_s.jpg"
    },
    {
     "id": "tiger",
     "name": "Tiger",
-    "price": 35000
+    "price": 35000,
+    "img": "tiger.jpg"
    },
    {
     "id": "tiger_c",
     "name": "Tiger Crystal",
-    "price": 35000
+    "price": 35000,
+    "img": "tiger_c.jpg"
    },
    {
     "id": "strongbow",
     "name": "Strongbow",
     "price": 40000,
-    "note": "cider"
+    "note": "cider",
+    "img": "strongbow.jpg"
    }
   ]
  },
@@ -1099,32 +1105,38 @@ window.MENU = [
    {
     "id": "coca",
     "name": "Coca-Cola",
-    "price": 30000
+    "price": 30000,
+    "img": "coca.jpg"
    },
    {
     "id": "fanta",
     "name": "Fanta",
-    "price": 30000
+    "price": 30000,
+    "img": "fanta.jpg"
    },
    {
     "id": "sting",
     "name": "Sting",
-    "price": 30000
+    "price": 30000,
+    "img": "sting.jpg"
    },
    {
     "id": "redbull",
     "name": "Red Bull",
-    "price": 30000
+    "price": 30000,
+    "img": "redbull.jpg"
    },
    {
     "id": "tonic",
     "name": "Schweppes Tonic",
-    "price": 30000
+    "price": 30000,
+    "img": "tonic.jpg"
    },
    {
     "id": "soda",
     "name": "Schweppes Soda",
-    "price": 30000
+    "price": 30000,
+    "img": "soda.jpg"
    }
   ]
  },
