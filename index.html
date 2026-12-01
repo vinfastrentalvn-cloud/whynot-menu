@@ -137,7 +137,9 @@ footer small{display:block;font-weight:500;color:var(--mut);margin-top:6px}
 .sheet h3{font:900 27px/1.1 Inter,sans-serif;letter-spacing:-.5px}
 .sheet .nm2{font-size:15px;opacity:.7;margin-top:3px}
 .cb .six,.sheet .six{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.2px;color:var(--cardname);margin-top:2px}
-.sheet .six{color:inherit;opacity:.8;font-size:13px;margin-top:6px}
+.sheet .six{color:inherit;opacity:.9;font-size:13px;margin-top:6px}
+.six{display:flex!important;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.sheet .six{justify-content:flex-start}
+.sixi{display:inline-flex;gap:2px}.sixi svg{display:block}
 .sheet .story{margin:12px 0 4px;font-size:14.5px;line-height:1.45;font-style:italic}
 .sheet .org{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:14px;opacity:.85}
 .sheet .ings{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -388,7 +390,7 @@ const SETART={
  set_hagiang:{l:[["#1f7fe0",1]],g:"lime",e:"💙"},
  set_hoian:{l:[["#c8102e",.25],["#f5c542",.3],["#f3e6c4",.45]],g:"lantern",e:"🏮"},
  set_nhatrang:{l:[["#ff5a7a",1]],g:"lime",e:"🌊"},
- set_dalat:{l:[["#3b1d0f",.6],["#e9d9b8",.4]],g:"beans",e:"☕"},
+ set_dalat:{l:[["#efe4cc",.35],["#3b1d0f",.65]],g:"beans",e:"☕"},
  set_saigon:{l:[["#ff7a3d",1]],g:"passion",e:"🛵"},
  set_muine:{l:[["#f2a516",1]],g:"lime",e:"🏜️"}};
 function setArt(it){const a=SETART[it.id]||{l:[[`hsl(${it.hue||30} 75% 50%)`,1]],g:"lime",e:it.emoji||"🥃"};const u=it.id.replace(/\W/g,"");
@@ -406,8 +408,11 @@ function setArt(it){const a=SETART[it.id]||{l:[[`hsl(${it.hue||30} 75% 50%)`,1]]
 <path d="M4 236 L316 236 L320 262 L0 262Z" fill="url(#wd${u})"/><path d="M0 262 L320 262 L320 270 L0 270Z" fill="#3e2613"/>${xs.map((x,i)=>glass(x,250,i)).join("")}
 <g transform="translate(34 34)"><circle r="20" fill="#202020"/><text y="6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="17" fill="#FFD400">×6</text></g></svg>`}
 
+function sixIcons(it){const a=SETART[it.id]||{l:[[`hsl(${it.hue||30} 75% 50%)`,1]]};
+ const g=i=>{let y=17,f="";a.l.forEach(([c,k])=>{const h=12*k;f+=`<rect x="2.6" y="${(y-h).toFixed(1)}" width="8.8" height="${h.toFixed(1)}" fill="${c}"/>`;y-=h});return`<svg viewBox="0 0 14 20" width="12" height="17" aria-hidden="true">${f}<path d="M1 2h12l-1.4 17H2.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`};
+ return`<span class="sixi">${[0,1,2,3,4,5].map(g).join("")}</span>`}
 function card(it){const[a,b]=names(it.name);const p=price(it.price);
- return`<button class="card" data-id="${it.id}" aria-label="${esc(a)}">${it.photo?`<div class="ph"><img loading="lazy" src="${IMG}${it.photo}.jpg" alt="${esc(a)}"></div>`:it.set?`<div class="ph art">${setArt(it)}</div>`:`<div class="ph emo" aria-hidden="true">${it.emoji||"🍸"}</div>`}<div class="cb"><div class="nm">${esc(a)}</div>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}<div class="ing">${esc(ingTxt(it))}</div><span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div></button>`}
+ return`<button class="card" data-id="${it.id}" aria-label="${esc(a)}">${it.photo?`<div class="ph"><img loading="lazy" src="${IMG}${it.photo}.jpg" alt="${esc(a)}"></div>`:it.set?`<div class="ph art">${setArt(it)}</div>`:`<div class="ph emo" aria-hidden="true">${it.emoji||"🍸"}</div>`}<div class="cb"><div class="nm">${esc(a)}</div>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${sixIcons(it)}<span>${esc(t("set6"))}</span></div>`:""}<div class="ing">${esc(ingTxt(it))}</div><span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div></button>`}
 function thumb(it,sec){const[a]=names(it.name);
  if(it.img)return`<div class="th"><img loading="lazy" src="${IMG}bottles/${it.img}" alt="${esc(a)}"></div>`;
  if(it.bottle)return`<div class="th fb">${bottleSvg(it.bottle)}</div>`;
@@ -491,7 +496,7 @@ document.getElementById("menu").addEventListener("click",e=>{
   openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${it.img?`<img class="big" src="${IMG}food/${it.img}" alt="${esc(a)}">`:""}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b&&b!=a?`<div class="nm2">${esc(b)}</div>`:""}${it.note?`<div class="org">${esc(loc(it.note))}</div>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);return}
  const[a,b]=names(it.name);const p=price(it.price);const org=origin(it,false);
  const pic=it.photo?`<img class="big" src="${IMG}${it.photo}.jpg" alt="${esc(a)}">`:it.set?`<div class="big art">${setArt(it)}</div>`:it.img?`<img class="big" src="${IMG}bottles/${it.img}" alt="${esc(a)}">`:`<div class="bigemo" aria-hidden="true">${it.emoji||"🍸"}</div>`;
- openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${pic}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${esc(t("set6"))}</div>`:""}${org?`<div class="org">${org}</div>`:""}${it.ing?`<div class="ings">${it.ing.map(x=>`<span>${esc(loc(x))}</span>`).join("")}</div>`:""}${it.story?`<p class="story">${esc(loc(it.story))}</p>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);
+ openSheet(`<button class="x" aria-label="${esc(t("close"))}">×</button>${pic}<div class="in"><h3 id="sheetTitle">${esc(a)}</h3>${b?`<div class="nm2">${esc(b)}</div>`:""}${it.set?`<div class="six">${sixIcons(it)}<span>${esc(t("set6"))}</span></div>`:""}${org?`<div class="org">${org}</div>`:""}${it.ing?`<div class="ings">${it.ing.map(x=>`<span>${esc(loc(x))}</span>`).join("")}</div>`:""}${it.story?`<p class="story">${esc(loc(it.story))}</p>`:""}<span class="pill${p?"":" ask"}">${p||esc(t("ask"))}</span></div>`);
 });
 // ---------- меню из приложения (Google Таблица) ----------
 // Суперадмин публикует меню в приложении; здесь берём его. Нет связи — показываем последнюю копию или встроенную.
@@ -501,9 +506,11 @@ const okId=x=>typeof x=="string"&&/^[A-Za-z0-9_-]{1,40}$/.test(x);
 let remoteAt=null;
 function applyFood(f){const F=window.FOOD||[];if(!f||typeof f!="object")return F;const off=Array.isArray(f.off)?f.off:[],so=Array.isArray(f.secOff)?f.secOff:[],pr=f.price&&typeof f.price=="object"?f.price:{};
  return F.filter(s=>!so.includes(s.id)).map(s=>Object.assign({},s,{items:s.items.filter(i=>!off.includes(i.id)).map(i=>typeof pr[i.id]=="number"?Object.assign({},i,{price:pr[i.id]}):i)})).filter(s=>s.items.length)}
+// фото, которые лежат только на сайте (в приложении их пока нет)
+const SITE_PHOTOS=["set_hagiang","set_hoian","set_nhatrang","set_dalat","set_saigon","set_muine"];
 function useRemote(r){try{const m=r&&r.ok&&r.menu;if(!m||!Array.isArray(m.sections))return false;
  const secs=m.sections.filter(s=>s&&okId(s.id)&&Array.isArray(s.items)).map(s=>Object.assign({},s,{items:s.items.filter(it=>it&&okId(it.id)&&it.name).map(it=>{
-   const e=EMB[it.id]||{},o=Object.assign({},it);["img","bottle","photo","note"].forEach(k=>{if(!o[k]&&e[k])o[k]=e[k]});return o})})).filter(s=>s.items.length);
+   const e=EMB[it.id]||{},o=Object.assign({},it);["img","bottle","photo","note"].forEach(k=>{if(!o[k]&&e[k])o[k]=e[k]});if(!o.photo&&SITE_PHOTOS.includes(o.id))o.photo=o.id;return o})})).filter(s=>s.items.length);
  if(!secs.length)return false;
  window.MENU=secs;O=m.origin||{};FOODM=applyFood(m.food);DT=Object.assign({},window.DRINK_TYPES||{},m.types||{});remoteAt=r.at;return true}catch(e){return false}}
 try{const c=JSON.parse(store.get("menu.remote")||"null");if(c)useRemote(c)}catch(e){}
