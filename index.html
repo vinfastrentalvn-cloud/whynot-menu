@@ -134,7 +134,7 @@ footer small{display:block;font-weight:500;color:var(--mut);margin-top:6px}
 .sheet .grab{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:26px;z-index:3;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
 .sheet .grab::before{content:"";width:46px;height:5px;border-radius:3px;background:rgba(32,32,32,.45);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .sheet.drag{transition:none}
-.sheet .big{width:100%;aspect-ratio:4/5;max-height:58vh;object-fit:cover;background:#f3d9c6}
+.sheet .big{width:100%;aspect-ratio:4/5;max-height:58vh;object-fit:contain;background:#f6c4aa}
 .sheet .bigemo{height:140px;display:flex;align-items:center;justify-content:center;font-size:64px;background:#FFD400}
 .sheet .in{padding:16px 20px 26px}
 .sheet h3{font:900 27px/1.1 Inter,sans-serif;letter-spacing:-.5px}
@@ -487,7 +487,9 @@ document.addEventListener("pointerdown",e=>{if(ldd.classList.contains("on")&&!e.
 document.getElementById("themeBtn").onclick=()=>{theme=theme=="dark"?"light":"dark";store.set("theme",theme);render()};
 // ---------- карточка ----------
 const sheet=document.getElementById("sheet"),veil=document.getElementById("veil");let opener=null;
-function openSheet(html){opener=document.activeElement;sheet.innerHTML='<i class="grab" aria-hidden="true"></i>'+html;sheet.style.transform="";sheet.scrollTop=0;sheet.classList.add("on");veil.classList.add("on");setTimeout(()=>sheet.querySelector(".x").focus({preventScroll:true}),30)}
+// фото целиком (contain); поля по бокам красим в цвет фона самой фотографии
+function fitBg(img){if(!img)return;const f=()=>{try{const c=document.createElement("canvas");c.width=c.height=1;const x=c.getContext("2d");x.drawImage(img,0,0,12,12,0,0,1,1);const d=x.getImageData(0,0,1,1).data;img.style.background=`rgb(${d[0]},${d[1]},${d[2]})`}catch(e){}};img.complete?f():img.addEventListener("load",f,{once:true})}
+function openSheet(html){opener=document.activeElement;sheet.innerHTML='<i class="grab" aria-hidden="true"></i>'+html;sheet.style.transform="";sheet.scrollTop=0;sheet.classList.add("on");veil.classList.add("on");fitBg(sheet.querySelector("img.big"));setTimeout(()=>sheet.querySelector(".x").focus({preventScroll:true}),30)}
 // свайп вниз закрывает карточку (только телефон: карточка снизу)
 (function(){let y0=null,dy=0,t0=0,fromGrab=false;const desk=()=>matchMedia("(min-width:1024px)").matches;
  sheet.addEventListener("touchstart",e=>{if(desk()||!sheet.classList.contains("on"))return;fromGrab=!!e.target.closest(".grab");if(!fromGrab&&sheet.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;t0=Date.now()},{passive:true});
