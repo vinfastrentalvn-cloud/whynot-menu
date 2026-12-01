@@ -518,9 +518,11 @@ function applyFood(f){const F=window.FOOD||[];if(!f||typeof f!="object")return F
  return F.filter(s=>!so.includes(s.id)).map(s=>Object.assign({},s,{items:s.items.filter(i=>!off.includes(i.id)).map(i=>typeof pr[i.id]=="number"?Object.assign({},i,{price:pr[i.id]}):i)})).filter(s=>s.items.length)}
 // фото, которые лежат только на сайте (в приложении их пока нет)
 const SITE_PHOTOS=["set_hagiang","set_hoian","set_nhatrang","set_dalat","set_saigon","set_muine"];
+// бутылки, добавленные в приложении позже встроенной копии меню: фото лежит в img/bottles/<id>.jpg
+const SITE_BOTTLES=["redlabel","bacardi_g","rstandard","absolut","malibu"];
 function useRemote(r){try{const m=r&&r.ok&&r.menu;if(!m||!Array.isArray(m.sections))return false;
  const secs=m.sections.filter(s=>s&&okId(s.id)&&Array.isArray(s.items)).map(s=>Object.assign({},s,{items:s.items.filter(it=>it&&okId(it.id)&&it.name).map(it=>{
-   const e=EMB[it.id]||{},o=Object.assign({},it);["img","bottle","photo","note"].forEach(k=>{if(!o[k]&&e[k])o[k]=e[k]});if(!o.photo&&SITE_PHOTOS.includes(o.id))o.photo=o.id;return o})})).filter(s=>s.items.length);
+   const e=EMB[it.id]||{},o=Object.assign({},it);["img","bottle","photo","note"].forEach(k=>{if(!o[k]&&e[k])o[k]=e[k]});if(!o.photo&&SITE_PHOTOS.includes(o.id))o.photo=o.id;if(!o.img&&SITE_BOTTLES.includes(o.id))o.img=o.id+".jpg";return o})})).filter(s=>s.items.length);
  if(!secs.length)return false;
  window.MENU=secs;O=m.origin||{};FOODM=applyFood(m.food);DT=Object.assign({},window.DRINK_TYPES||{},m.types||{});remoteAt=r.at;return true}catch(e){return false}}
 try{const c=JSON.parse(store.get("menu.remote")||"null");if(c)useRemote(c)}catch(e){}

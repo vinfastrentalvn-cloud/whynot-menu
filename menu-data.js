@@ -1151,7 +1151,8 @@ window.MENU = [
      "ru": "Чипсы",
      "vi": "Khoai tây chiên"
     },
-    "price": 20000
+    "price": 20000,
+    "img": "chips.jpg"
    },
    {
     "id": "peanuts",
@@ -1160,7 +1161,8 @@ window.MENU = [
      "ru": "Арахис",
      "vi": "Đậu phộng"
     },
-    "price": 25000
+    "price": 25000,
+    "img": "peanuts.jpg"
    }
   ]
  }
